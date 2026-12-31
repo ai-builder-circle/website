@@ -29,8 +29,7 @@ export const projects: ForgeProject[] = [
       { role: "Project manager", names: ["Oratile"] },
       { role: "System design", names: ["Tlhompho"] },
     ],
-    status:
-      "In development. Next step is a pilot in one Johannesburg township.",
+    status: "In development",
     flagship: true,
     image: {
       src: "/photos/rebook-poster.webp",
