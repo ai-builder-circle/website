@@ -14,7 +14,7 @@ function Facts({ project }: { project: ForgeProject }) {
   ];
   // The label column is only as wide as this card's labels need.
   const columns = project.flagship
-    ? "grid-cols-[6.75rem_1fr]"
+    ? "grid-cols-[7rem_1fr]"
     : "grid-cols-[4rem_1fr]";
   return (
     <dl className="space-y-3 text-sm">
