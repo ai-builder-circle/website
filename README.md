@@ -14,6 +14,12 @@ npm run build    # static export to ./out
 npm run check    # everything CI runs (except Lighthouse)
 ```
 
+## Add an event or project
+
+1. Put the photo in `assets/photos/` (JPG, PNG or WebP, metadata stripped). This repo is public, so check the photo for anything private first.
+2. Add one entry to `src/content/events.ts` or `src/content/projects.ts`. Events sort themselves, newest first.
+3. Update the expected list in `e2e/proof.spec.ts` or `e2e/projects.spec.ts`.
+
 ## Brand assets
 
 - `assets/brand/` — original logo files (do not edit)

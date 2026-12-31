@@ -9,7 +9,11 @@ const meta = (page: Page, key: string) =>
 test("link preview tags are complete and absolute", async ({ page }) => {
   await page.goto("/");
   expect(await meta(page, "og:title")).toBe("FORGE — A community of builders");
-  expect(await meta(page, "og:description")).toContain("Invite-only.");
+  const description =
+    "FORGE is an invite-only community of builders in Johannesburg. You get in by proof of work. See what we shipped in 2026.";
+  for (const key of ["description", "og:description", "twitter:description"]) {
+    expect(await meta(page, key)).toBe(description);
+  }
   expect(await meta(page, "og:url")).toBe("https://forgecommunity.dev");
   expect(await meta(page, "og:image")).toBe("https://forgecommunity.dev/og.png");
   expect(await meta(page, "og:image:alt")).toBeTruthy();

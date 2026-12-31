@@ -16,7 +16,7 @@ const inter = Inter({
 
 const title = `${site.name} — ${site.tagline}`;
 const description =
-  "A community of builders in Johannesburg. Invite-only. You get in by what you've built.";
+  "FORGE is an invite-only community of builders in Johannesburg. You get in by proof of work. See what we shipped in 2026.";
 
 // Link preview for LinkedIn/WhatsApp. Declared explicitly (not via the
 // opengraph-image file convention) because Turbopack ignores .alt.txt files.

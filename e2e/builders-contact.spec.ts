@@ -10,9 +10,22 @@ test("builders section lists the three locked items", async ({ page }) => {
     .getByRole("listitem");
   await expect(items).toHaveText([
     "01Weekly commitments.Every member commits to one thing a week and shows it the next.",
-    "02Electives.Deep tracks in Data Engineering, Cloud and System Integration.",
+    "02Electives.Every builder picks a track: Data Engineering, Cloud, System Integration or Quality Assurance.",
     "03Community sessions.We run hands-on sessions for other communities, like DevFest.",
   ]);
+});
+
+test("how people get in is honest about closed applications", async ({
+  page,
+}) => {
+  const getIn = page.getByRole("region", { name: "How people get in" });
+  await expect(getIn).toContainText(
+    "You get in by what you’ve built, not by signing up, and applications are closed for now.",
+  );
+  await expect(getIn).toContainText(
+    "build something, finish it, and put it where people can see it.",
+  );
+  await expect(getIn.getByRole("link")).toHaveCount(0);
 });
 
 test("contact section repeats the CTA and shows the address", async ({

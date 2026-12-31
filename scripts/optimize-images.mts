@@ -13,7 +13,9 @@ const SRC = "assets/photos";
 const OUT = "public/photos";
 const MANIFEST = path.join(OUT, ".manifest.json");
 const widths = [...sizes.imageSizes, ...sizes.deviceSizes];
-const settings = JSON.stringify({ widths, saturation: 0.8, quality: 72 });
+const quality = 72;
+// Artwork keeps its own colours; photos are slightly desaturated (brand rule).
+const artwork = new Set(["rebook-poster"]);
 
 const previous: Record<string, string> = await readFile(MANIFEST, "utf8").then(
   JSON.parse,
@@ -25,9 +27,11 @@ await mkdir(OUT, { recursive: true });
 let written = 0;
 
 for (const file of await readdir(SRC)) {
-  if (!/\.(jpe?g|png)$/i.test(file)) continue;
+  if (!/\.(jpe?g|png|webp)$/i.test(file)) continue;
   const name = path.parse(file).name;
   const input = await readFile(path.join(SRC, file));
+  const saturation = artwork.has(name) ? 1 : 0.8;
+  const settings = JSON.stringify({ widths, saturation, quality });
   const hash = createHash("sha256").update(input).update(settings).digest("hex");
   manifest[name] = hash;
   if (previous[name] === hash) continue;
@@ -36,8 +40,8 @@ for (const file of await readdir(SRC)) {
     await sharp(input)
       .rotate() // honour EXIF orientation; metadata is not copied to the output
       .resize({ width, withoutEnlargement: true })
-      .modulate({ saturation: 0.8 }) // brand direction: slightly desaturated
-      .webp({ quality: 72 })
+      .modulate({ saturation })
+      .webp({ quality })
       .toFile(path.join(OUT, `${name}-${width}.webp`));
     written++;
   }
