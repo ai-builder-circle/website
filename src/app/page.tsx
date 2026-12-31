@@ -1,6 +1,7 @@
 import { About } from "@/components/About";
 import { Builders } from "@/components/Builders";
 import { Contact } from "@/components/Contact";
+import { GetIn } from "@/components/GetIn";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
 import { Proof } from "@/components/Proof";
@@ -17,6 +18,7 @@ export default function Home() {
         <Proof />
         <Projects />
         <Builders />
+        <GetIn />
         <Contact />
       </main>
       <SiteFooter />

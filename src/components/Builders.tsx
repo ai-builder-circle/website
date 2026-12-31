@@ -7,7 +7,7 @@ const items = [
   },
   {
     title: "Electives.",
-    body: "Deep tracks in Data Engineering, Cloud and System Integration.",
+    body: "Every builder picks a track: Data Engineering, Cloud, System Integration or Quality Assurance.",
   },
   {
     title: "Community sessions.",
