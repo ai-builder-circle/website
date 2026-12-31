@@ -32,7 +32,7 @@ test("renders the page sections in order", async ({ page }) => {
   const ids = await page
     .locator("main > section[id]")
     .evaluateAll((els) => els.map((el) => el.id));
-  expect(ids).toEqual(["about", "proof", "builders", "contact"]);
+  expect(ids).toEqual(["about", "proof", "shipped", "builders", "contact"]);
   await expect(page.locator("footer")).toBeVisible();
 });
 
